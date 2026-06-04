@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>birthday letter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #ffd6e8,
+        #fff2d8,
+        #e4f6ff
+    );
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    text-align:center;
+}
+
+/* LOGIN */
+
+.login-box{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.login-box h1{
+    color:#ff8fb1;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    color:#777;
+}
+
+input{
+    width:100%;
+    margin-top:18px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#f5f5f5;
+    text-align:center;
+    font-size:18px;
+    outline:none;
+}
+
+button{
+    margin-top:18px;
+    border:none;
+    padding:12px 30px;
+    border-radius:15px;
+    background:#ffb6c1;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff99af;
+}
+
+/* ENVELOPE PAGE */
+
+.envelope-page{
+    display:none;
+}
+
+.envelope{
+    width:260px;
+    height:180px;
+    background:#ffd6e8;
+    margin:30px auto;
+    position:relative;
+    border-radius:0 0 15px 15px;
+    cursor:pointer;
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:95px solid #ffc2db;
+    transform-origin:top;
+    transition:.8s;
+}
+
+.envelope.open::before{
+    transform:rotateX(180deg);
+}
+
+.tap{
+    color:#777;
+    margin-bottom:20px;
+}
+
+/* LETTER */
+
+.letter{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    text-align:left;
+    animation:fadeIn .8s ease;
+}
+
+.letter h2{
+    color:#ff8fb1;
+    margin-bottom:15px;
+}
+
+.letter p{
+    color:#555;
+    line-height:1.8;
+}
+
+.signature{
+    margin-top:25px;
+    text-align:center;
+    color:#ff8fb1;
+    font-style:italic;
+    font-weight:600;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:500px){
+    .envelope{
+        width:220px;
+        height:155px;
+    }
+
+    .envelope::before{
+        border-left:110px solid transparent;
+        border-right:110px solid transparent;
+        border-top:80px solid #ffc2db;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div class="login-box" id="loginPage">
+        <h1>♡ happy birthday ciran ♡</h1>
+        <p>put your day & month</p>
+
+        <input
+            type="password"
+            id="codeInput"
+            placeholder="secret code">
+
+        <button onclick="checkCode()">
+            ready to go
+        </button>
+    </div>
+
+    <!-- ENVELOPE -->
+    <div class="envelope-page" id="envelopePage">
+
+        <h1 style="color:#ff8fb1;">
+            a special letter for ciran
+        </h1>
+
+        <div
+            class="envelope"
+            id="envelope"
+            onclick="openLetter()">
+        </div>
+
+        <div class="tap">
+            tap the envelope to open your letter
+        </div>
+
+        <!-- LETTER -->
+        <div class="letter" id="letter">
+
+<h2>happy birthday!</h2>
+
+<p>
+    wishing you a really happy birthday and an amazing year ahead ya ciran :3 i hope you're always healthy, happy, and surrounded by good people (Aamiin). may everything you're working hard for slowly fall into place, and may you find plenty of reasons to smile every day! intinya doa terbaik selalu bersama cici.
+
+    <br><br>
+
+    also thank you for being you ciran, don't be too hard on yourself, and remember to enjoy the little moments along the way okay? i hope this year brings you lots of good memories, laughter, and happiness that stays with you long after today. and last thanks for being my friend :P loafyu my bisti.
+</p>
+
+<div class="signature">
+    ♡ made with love by gigi :P ♡
+</div>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function checkCode(){
+
+    const code =
+    document.getElementById("codeInput").value;
+
+    if(code === "0406"){
+
+        document.getElementById(
+            "loginPage"
+        ).style.display = "none";
+
+        document.getElementById(
+            "envelopePage"
+        ).style.display = "block";
+
+    }else{
+        alert("kode salah");
+    }
+}
+
+function openLetter(){
+
+    document.getElementById(
+        "envelope"
+    ).classList.add("open");
+
+    setTimeout(() => {
+
+        document.getElementById(
+            "letter"
+        ).style.display = "block";
+
+    },500);
+}
+</script>
+
+</body>
+</html>
